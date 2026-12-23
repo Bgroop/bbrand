@@ -1,0 +1,81 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/atoms/Header.astro";
+
+import ServicesSection from "@components/organisms/ServicesSection.astro";
+import PortfolioSection from "@components/organisms/PortfolioSection.astro";
+import ClientSection from "@components/organisms/ClientSection.astro";
+import ContactSection from "@components/organisms/ContactSection.astro";
+import DotsNavs from "@components/atoms/DotsNavs.astro";
+import EnfoqueSection from "@components/organisms/EnfoqueSection.astro";
+import HeroBrand from "@components/organisms/HeroBrand.astro";
+---
+
+<Layout title="Bienvenidos a Bbrand">
+  <Header company="Bbrand" />
+
+  <main
+    id="fullpage"
+    class="snap-y snap-mandatory relative w-full h-screen overflow-y-auto overflow-x-hidden scroll-smooth"
+  >
+    <HeroBrand />
+    <ServicesSection />
+    <ClientSection />
+    <PortfolioSection />
+    <EnfoqueSection />
+    <ContactSection />
+  </main>
+
+  <DotsNavs />
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const sections = document.querySelectorAll(".landing-section") as any;
+
+      const adjustSectionHeight = () => {
+        sections.forEach((section: any) => {
+          section.style.height = "auto";
+          const sectionHeight = section.offsetHeight;
+          const windowHeight = window.innerHeight;
+          if (sectionHeight < windowHeight) {
+            section.style.height = `${windowHeight}px`;
+          }
+        });
+      };
+
+      adjustSectionHeight();
+
+      window.addEventListener("resize", adjustSectionHeight);
+    });
+  </script>
+
+  <script>
+    const wrapper = document.querySelectorAll(".animation");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const animation = entry.target.getAttribute(
+            "data-animation",
+          ) as string;
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add(animation);
+          }
+          if (!entry.isIntersecting) {
+            entry.target.classList.remove(animation);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.3,
+      },
+    );
+    for (let i = 0; i < wrapper.length; i++) {
+      const elements = wrapper[i];
+      observer.observe(elements);
+    }
+  </script>
+</Layout>

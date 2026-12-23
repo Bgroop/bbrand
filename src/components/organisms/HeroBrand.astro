@@ -1,0 +1,62 @@
+---
+import Section from "@components/atoms/Section.astro";
+---
+
+<Section color="white" background="bg-secondary" id="hero-section">
+    <div slot="footer">
+        <a
+            href="#services-section"
+            class="animate-bounce p-2 flex items-center justify-center"
+        >
+            <svg
+                class="w-full text-primary"
+                width="24"
+                height="58"
+                viewBox="0 0 24 58"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M2.82 22L12 31.16L21.18 22L24 24.82L12 36.82L0 24.82L2.82 22Z"
+                    fill="currentColor"></path>
+            </svg>
+        </a>
+    </div>
+
+    <h1 class="text-secondary text-center text-sm justify-center">
+        Come flow with us.
+    </h1>
+
+    <video
+        slot="background"
+        class="object-center object-cover h-full w-full aspect-auto hidden lg:block"
+        autoplay
+        muted
+        loop
+        playsinline
+    >
+        <source src="/videos/bbraand-desktop.mp4" type="video/mp4" />
+    </video>
+
+    <video
+        slot="background"
+        class="object-center object-cover h-full w-full hidden md:block aspect-auto"
+        autoplay
+        muted
+        loop
+        playsinline
+    >
+        <source src="/videos/bbraand-tablet.mp4" type="video/mp4" />
+    </video>
+
+    <video
+        slot="background"
+        class="object-center object-cover h-full w-full block md:hidden aspect-auto"
+        autoplay
+        muted
+        loop
+        playsinline
+    >
+        <source src="/videos/bbraand-mobile.mp4" type="video/mp4" />
+    </video>
+</Section>

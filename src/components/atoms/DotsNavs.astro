@@ -1,0 +1,40 @@
+<nav
+  class="dots hidden md:flex flex-col gap-4 absolute inset-y-0 end-8 justify-center items-center z-50 align-middle"
+>
+  <a
+    class="h-3 w-3 bg-white opacity-40 rounded-full active-dots"
+    href="#hero-section"></a>
+  <a class="h-3 w-3 bg-white opacity-40 rounded-full" href="#services-section"
+  ></a>
+  <a class="h-3 w-3 bg-white opacity-40 rounded-full" href="#client-section"
+  ></a>
+  <a class="h-3 w-3 bg-white opacity-40 rounded-full" href="#portafolio"></a>
+  <a class="h-3 w-3 bg-white opacity-40 rounded-full" href="#enfoque"></a>
+  <a class="h-3 w-3 bg-white opacity-40 rounded-full" href="#contact"></a>
+</nav>
+
+<script>
+  const dots = document.querySelectorAll(".dots");
+
+  dots.forEach(function (dot) {
+    dot.addEventListener("click", function (e: any) {
+      e.preventDefault();
+      const dotActive = document.querySelector(".dots > .active-dots");
+      dotActive?.classList.remove("active-dots");
+      const sectionActive = document.querySelector(
+        '[id="' + e.target.hash.replace("#", "") + '"]',
+      ) as HTMLElement;
+      sectionActive.scrollIntoView({ behavior: "smooth" });
+      e.target.classList.add("active-dots");
+    });
+  });
+</script>
+
+<style>
+  .active-dots {
+    opacity: 1;
+    height: 16px;
+    width: 16px;
+    transition: all ease-in;
+  }
+</style>

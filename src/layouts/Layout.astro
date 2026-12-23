@@ -1,0 +1,131 @@
+---
+export interface Props {
+  title: string;
+  scrollToEnable?: boolean;
+}
+
+const { title, scrollToEnable } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Bbrand Consulting: nos encanta hacer vibrar las marcas"
+    />
+    <meta name="viewport" content="width=device-width" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="overflow-x-hidden box-border">
+    <slot />
+    {
+      scrollToEnable && (
+        <a
+          href="#"
+          class="scroll-to-Top hidden animate-pulse fixed bottom-11 right-11 bg-white text-quaternary hover:bg-quaternary hover:text-white p-2 w-10 h-10 shadow-lg rounded-full items-center justify-centers z-40"
+          id="scroll-to-Top"
+        >
+          <svg
+            class="w-6 h-6 rotate-180"
+            fill="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+      )
+    }
+  </body>
+</html>
+<style is:global>
+  code {
+    font-family:
+      Menlo,
+      Monaco,
+      Lucida Console,
+      Liberation Mono,
+      DejaVu Sans Mono,
+      Bitstream Vera Sans Mono,
+      Courier New,
+      monospace;
+  }
+</style>
+
+<script>
+  let btn = document.querySelector(".scroll-to-Top") as HTMLElement;
+  let header = document.getElementById("bg-header") as HTMLElement;
+  let bgSection = document.querySelector(".landing-section") as HTMLElement;
+
+  window.addEventListener("scroll", () => {
+    if (
+      document.body.scrollTop > 150 ||
+      document.documentElement.scrollTop > 150
+    ) {
+      btn.classList.add("flex");
+      btn.classList.remove("hidden");
+      header.classList.add(`${bgSection.getAttribute("data-bg-color")}`);
+      return;
+    }
+    btn.classList.add("hidden");
+    btn.classList.remove("flex");
+    header.classList.remove(`${bgSection.getAttribute("data-bg-color")}`);
+  });
+
+  btn?.addEventListener("click", () => {
+    window.scroll({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  });
+</script>
+
+<script>
+  const slider = document.querySelector(".portfolio-section") as HTMLElement;
+  let isDown = false;
+  let startX: any;
+  let scrollLeft: any;
+
+  slider?.addEventListener("mousedown", (e) => {
+    isDown = true;
+    slider.classList.add("active");
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+  });
+  slider?.addEventListener("mouseleave", (_) => {
+    isDown = false;
+    slider.classList.remove("active");
+  });
+  slider?.addEventListener("mouseup", (_) => {
+    isDown = false;
+    slider.classList.remove("active");
+  });
+  slider?.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const SCROLL_SPEED = 3;
+    const walk = (x - startX) * SCROLL_SPEED;
+    slider.scrollLeft = scrollLeft - walk;
+  });
+</script>

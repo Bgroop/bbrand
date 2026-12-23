@@ -1,0 +1,73 @@
+---
+import Section from "@components/atoms/Section.astro";
+import { clientsSeed } from "@constants/clients";
+---
+
+<Section
+  color="primary"
+  background="bg-secondary"
+  id="client-section"
+  hasHeaderBg="true"
+>
+  <div slot="footer">
+    <a
+      href="#portafolio"
+      class="animate-bounce p-2 flex items-center justify-center"
+    >
+      <svg
+        class="w-full text-[#CEF86F]"
+        width="24"
+        height="58"
+        viewBox="0 0 24 58"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.82 22L12 31.16L21.18 22L24 24.82L12 36.82L0 24.82L2.82 22Z"
+          fill="currentColor"></path>
+      </svg>
+    </a>
+  </div>
+  <div slot="content" class="flex flex-col gap-11 lg:px-24">
+    <div class="wrapper flex flex-col justify-between lg:gap-y-6">
+      <section class="grid grid-cols-12 mb-6 relative">
+        <div class="col-span-12">
+          <h2 class="text-white font-black text-left text-6xl 2xl:text-7xl">
+            <p>Ellos hicieron</p>
+            <p>vibrar su marca</p>
+          </h2>
+        </div>
+        <hr class="bg-[#CEF86F] border-0 w-24 mt-4 h-2" />
+      </section>
+
+      <div
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 w-full max-w-9xl mx-auto"
+      >
+        {
+          clientsSeed.map((data: any) => (
+            <div
+              class={`${data?.class ?? ""} flex items-center justify-center p-4`}
+            >
+              <img
+                class="w-full object-contain 
+                   max-h-[69px] 2xl:max-h-[89px] grayscale hover:grayscale-0 transition-all duration-300"
+                src={data.img.src}
+                alt={data.name}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <div
+    slot="elements"
+    class="absolute h-[600px] w-[600px] bg-white rounded-full top-20 opacity-20 -left-80"
+  >
+  </div>
+  <div
+    slot="elements"
+    class="absolute h-[600px] w-[600px] bg-white rounded-full opacity-20 hidden md:block -right-80 -bottom-20"
+  >
+  </div>
+</Section>

@@ -1,0 +1,19 @@
+---
+export interface Props {
+  text: string;
+  url?: string;
+}
+
+const { text, url } = Astro.props;
+---
+
+<a
+  href={url}
+  class="group relative overflow-hidden shadow bg-white rounded-full py-3 px-4 text-white text-xs uppercase font-bold"
+>
+  <div
+    class="absolute inset-0 w-0 bg-quaternary transition-all duration-[250ms] ease-out group-hover:w-full"
+  >
+  </div>
+  <span class="relative text-[#B3B3CA] group-hover:text-white">{text}</span>
+</a>

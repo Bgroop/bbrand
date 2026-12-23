@@ -1,0 +1,195 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/atoms/Header.astro";
+import SectionsPortfolio from "@components/atoms/SectionsPortfolio.astro";
+import Button from "@components/atoms/Button.astro";
+---
+
+<Layout title="Portafolio - Clini" scrollToEnable>
+  <Header company="Bbrand" />
+
+  <main id="fullpage" class="bg-secondary h-auto pb-12">
+    <section
+      data-header-color="primary"
+      data-bg-color="bg-secondary"
+      class="relative flex landing-section flex-col-reverse justify-center pt-24 lg:flex-col h-auto lg:h-screen w-full"
+    >
+      <div
+        class="hidden lg:block bottom-0 right-0 z-0 mx-auto md:px-0 lg:pr-0 lg:mb-0 lg:mx-0 max-w-full lg:absolute"
+      >
+        <img
+          class="object-cover w-auto"
+          src="/portfolio/clini/hero-img.webp"
+          alt="Clini"
+          srcset=""
+        />
+      </div>
+      <div
+        class="relative flex flex-col items-start w-full px-8 mx-auto max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl"
+      >
+        <div class="lg:max-w-lg 2xl:max-w-2xl 2xl:my-24">
+          <h2
+            class="text-white font-black text-left text-5xl md:text-[50px] md:leading-[60px] 2xl:text-[70px] 2xl:leading-[80px]"
+          >
+            Clini
+          </h2>
+          <hr class="my-8 bg-[#CEF86F] border-0 w-24 h-2" />
+
+          <p class="2xl:text-2xl text-white">
+            Clini es una red nacional de distintos servicios de salud que
+            acompañamos en su creación, construyendo la identidad estratégica y
+            gráfica de su marca.
+          </p>
+
+          <ul class="my-6 2xl:text-2xl text-white">
+            <li class="underline hover:text-primary">
+              <a href="#identidadEstrategica">Identidad estratégica</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#identidadGrafica">Identidad gráfica</a>
+            </li>
+          </ul>
+        </div>
+        <Button url="#portafolio" text="Volver" />
+      </div>
+      <div
+        class="hidden lg:flex justify-center absolute bottom-0 left-1/2 pb-8 z-30"
+      >
+        <a
+          href="#section-portfolio"
+          class="animate-bounce bg-white p-2 w-10 h-10 shadow-lg rounded-full flex items-center justify-center"
+        >
+          <svg
+            class="w-6 h-6 text-primary"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="w-full relative" id="section-portfolio">
+      <SectionsPortfolio
+        id="testimonio"
+        name="Imagen portada clini"
+        img="/portfolio/clini/image-0.webp"
+        arrow="top"
+        contentAlingClass="items-end justify-center pt-8"
+        positionContent="left"
+        wrapperContentClass="!text-white !text-left"
+      >
+        <div slot="descriptions">
+          <p class="text-primary text-9xl leading-10 mt-8">“</p>
+          <p class="mb-8 text-sm">
+            Crearon una de las imágenes de marca más creativas que había visto
+            el rubro de la salud. Nos asesoraron y guiaron dentro de su proceso
+            creativo para materializar una marca tal y como la soñábamos. Los
+            recomiendo por su método de trabajo, relación con el cliente y
+            creatividad, son un excelente partner para crear marcas”.
+          </p>
+          <span class="font-bold text-xs text-white">
+            Raúl Agüayo Arancibia,</span
+          >
+          <span class="font-bold text-xs text-white">
+            Founder & Gerente Front office, Clini
+          </span>
+        </div>
+      </SectionsPortfolio>
+
+      <SectionsPortfolio
+        id="identidadEstrategica"
+        name="Diseño de marca Clini"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Identidad estratégica"
+        description="El desafío lo iniciamos con una investigación en profundidad, diferentes focus group a potenciales clientes con nuestro partners Activa y distintos workshops con sus directores y colaboradores para desarrollar las definiciones estratégicas de la marca."
+        img="/portfolio/clini/image-2.webp"
+        arrow="left"
+        arrowType="left-medium"
+        contentAlingClass="items-end justify-center lg:mt-20"
+        wrapperContentClass="!text-left !text-white"
+        positionContent="right"
+        textColorClass={{ title: "text-[#CEF86F]", subtitle: "text-primary" }}
+      />
+
+      <SectionsPortfolio
+        id="identidadGrafica"
+        name="Diseño Logo Clíni"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Identidad gráfica"
+        description="Posteriormente, desarrollamos en forma colaborativa (workshops) la arquitectura del negocio, para abordar el naming y creación de su identidad visual, abarcando la creación de piezas gráficas on y off desplegadas en un Brand Guideline y en un documento de Tonos & Estilos."
+        img="/portfolio/clini/image-3.webp"
+        contentAlingClass="items-end justify-center lg:mt-20"
+        wrapperContentClass="!text-left !text-white mt-8 md:mt-0"
+        arrow="right"
+        positionContent="left"
+        textColorClass={{ title: "text-[#CEF86F]", subtitle: "text-primary" }}
+      />
+
+      <section class="custom-imgs">
+        <div
+          class="md:flex md:flex-col justify-center items-center relative max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8 lg:mt-20"
+        >
+          <img
+            loading="lazy"
+            class="w-full max-w-2xl"
+            src="/portfolio/clini/image-4.webp"
+            alt="Paleta Colores Clíni"
+            srcset=""
+          />
+          <img
+            loading="lazy"
+            class="w-full max-w-2xl"
+            src="/portfolio/clini/image-5.webp"
+            alt="Paleta Colores Clíni"
+            srcset=""
+          />
+        </div>
+      </section>
+
+      <div
+        class="flex flex-col lg:flex-row gap-8 justify-center items-center max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8 mt-8 lg:mt-8"
+      >
+        <div class="flex flex-col gap-y-8">
+          <img
+            loading="lazy"
+            class="w-full max-w-xl"
+            src="/portfolio/clini/image-6.webp"
+            alt="Marketing"
+            srcset=""
+          />
+          <img
+            loading="lazy"
+            class="w-full max-w-xl"
+            src="/portfolio/clini/image-8.webp"
+            alt="Marketing"
+            srcset=""
+          />
+        </div>
+        <img
+          loading="lazy"
+          class="w-full max-w-xl"
+          src="/portfolio/clini/image-7.webp"
+          alt="Marketing"
+          srcset=""
+        />
+        <div></div>
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[15%] -right-[50vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full -top-[5%] -left-[60vmin] opacity-40"
+      >
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,242 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/atoms/Header.astro";
+import SectionsPortfolio from "@components/atoms/SectionsPortfolio.astro";
+import Button from "@components/atoms/Button.astro";
+---
+
+<Layout title="Portafolio - Clínica Andes" scrollToEnable>
+  <Header company="Bbrand" />
+
+  <main id="fullpage" class="bg-sextenary h-auto pb-12">
+    <section
+      data-header-color="primary"
+      data-bg-color="bg-sextenary"
+      class="relative flex landing-section flex-col-reverse justify-center pt-24 lg:flex-col h-auto lg:h-screen w-full"
+    >
+      <div
+        class="hidden lg:block bottom-0 right-0 z-0 mx-auto md:px-0 lg:pr-0 lg:mb-0 lg:mx-0 max-w-full lg:absolute"
+      >
+        <img
+          class="object-cover w-auto"
+          src="/portfolio/andes/hero-img.webp"
+          alt="Andes"
+          srcset=""
+        />
+      </div>
+      <div
+        class="relative flex flex-col items-start w-full px-8 mx-auto max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl"
+      >
+        <div class="lg:max-w-lg 2xl:max-w-2xl 2xl:my-24 relative">
+          <h2
+            class="text-secondary font-black text-left text-5xl md:text-[50px] md:leading-[60px] 2xl:text-[70px] 2xl:leading-[80px]"
+          >
+            Andes Salud
+          </h2>
+          <hr class="my-8 bg-primary border-0 w-24 h-2" />
+
+          <p class="2xl:text-2xl text-secondary">
+            El grupo Andes Salud es una red de clínicas y centros de salud con
+            presencia en distintas regiones del país. Inicialmente, nuestro
+            desafío fue renovar la marca del grupo (ex grupo Más Vida), junto a
+            la consultora Altura Partners, creando una nueva identidad
+            estratégica y gráfica. Posteriormente, abordamos los lineamientos de
+            marketing y de performance.
+          </p>
+
+          <ul class="my-6 2xl:text-2xl text-secondary">
+            <li class="underline hover:text-primary">
+              <a href="#estrategiaMarca">Estrategia de Marca</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#estrategiaMarketing">Estrategia de Marketing</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#perfomanceAgencia">Performance de agencia</a>
+            </li>
+          </ul>
+        </div>
+
+        <Button url="#portafolio" text="Volver" />
+      </div>
+
+      <div
+        class="hidden lg:flex justify-center absolute bottom-0 left-1/2 pb-8 z-30"
+      >
+        <a
+          href="#section-portfolio"
+          class="animate-bounce bg-white p-2 w-10 h-10 shadow-lg rounded-full flex items-center justify-center"
+        >
+          <svg
+            class="w-6 h-6 text-primary"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="w-full relative" id="section-portfolio">
+      <SectionsPortfolio
+        name="Claudia Von Hagen"
+        img="/portfolio/andes/image-1.webp"
+        arrow="top"
+        contentAlingClass="items-end justify-center mt-8 lg:mt-20"
+        positionContent="left"
+        colorArrow="green"
+        wrapperContentClass="!text-white !text-left"
+        classImage="grayscale"
+      >
+        <div slot="descriptions">
+          <p class="text-primary text-9xl leading-10 mt-8">“</p>
+          <p class="mb-8 text-base text-secondary">
+            El trabajo con BFLOOW para nuestra red de clínicas Andes Salud ha
+            sido extraordinario. Siempre existe el compromiso que necesitamos
+            porque se involucran en profundidad. Destaco la rigurosidad, el
+            profesionalismo y la gran calidad humana de cada una de las personas
+            del equipo, además de incorporar análisis, metodologías y
+            estrategias para lograr el crecimiento y los resultados que
+            esperábamos. 100% BFLOOW como partner estratégico para el desarrollo
+            de marketing”.
+          </p>
+          <span class="font-bold text-xs text-secondary">
+            Claudia Von Hagen Cañas,</span
+          >
+          <span class="font-bold text-xs text-secondary">
+            Gerente de Marketing y Comunicaciones Corporativas, Andes Salud
+          </span>
+        </div>
+      </SectionsPortfolio>
+
+      <SectionsPortfolio
+        id="estrategiaMarca"
+        name="Branding Clínica los Andes"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Identidad estratégica"
+        description="Iniciamos el recorrido levantando insights y referencias para desarrollar la identidad del proyecto, generando las definiciones estratégicas para el grupo, insumos base para la construcción de su estrategia de negocio. El 2023 volvimos a repensar la estrategia, donde la incertidumbre y evolución del sistema nos desafiaron a redirigir el camino. "
+        img="/portfolio/andes/image-2.webp"
+        arrow="left"
+        arrowType="left-medium"
+        colorArrow="green"
+        contentAlingClass="items-end justify-center mt-8 lg:mt-20"
+        positionContent="right"
+        wrapperContentClass="!text-secondary"
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      />
+
+      <div
+        class="relative block md:flex gap-8 justify-center items-start max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto p-8 lg:mt-20"
+      >
+        <div>
+          <img
+            loading="lazy"
+            class="w-full max-w-md"
+            src="/portfolio/andes/image-3.webp"
+            alt="Logotipo Andes"
+            srcset=""
+          />
+        </div>
+        <div
+          class="flex flex-col text-secondary text-sm text-left font-normal md:w-1/2 lg:w-1/3 2xl:max-w-full relative"
+        >
+          <img
+            loading="lazy"
+            class="w-full max-w-lg"
+            src="/portfolio/andes/image-4.webp"
+            alt="Logotipo Andes"
+            srcset=""
+          />
+          <h3 class="text-primary mt-8">ESTRATEGIA DE MARCA</h3>
+          <p class="text-primary text-[25px] leading-10">Identidad gráfica</p>
+          <p class="mb-8 text-secondary">
+            Para diferenciarse de su historia, era fundamental desarrollar una
+            identidad visual para partir con nuevos aires. Así, mediante una
+            estrategia de endorsement de marca, inició su camino para relacionar
+            las distintas clínicas al grupo Andes Salud, transformándose
+            posteriormente en una marca monolítica.
+          </p>
+          <img
+            class="w-auto hidden lg:block z-10 absolute top-1/2 -right-[40%]"
+            src="/elements/arrow-curve-right-green.svg"
+            alt="Arrow right"
+            srcset=""
+          />
+        </div>
+      </div>
+
+      <SectionsPortfolio
+        name="Mockup Andes Salud"
+        img="/portfolio/andes/image-5.webp"
+        contentAlingClass="items-start justify-center z-30 lg:mt-20"
+        positionContent="left"
+        colorArrow="green"
+        wrapperContentClass="!text-left !mt-8 lg:mt-0 !text-white"
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      >
+        <div class="" slot="custom-content">
+          <img
+            class="md:absolute max-w-xs md:max-w-[30%] 2xl:max-w-xl right-[10%] top-0"
+            src="/portfolio/andes/image-6.webp"
+            alt="Imagen Mockup Mobile Andes Salud"
+            srcset=""
+          />
+        </div>
+      </SectionsPortfolio>
+
+      <SectionsPortfolio
+        id="estrategiaMarketing"
+        name="Sección de marketing"
+        title="ESTRATEGIA DE MARKETING"
+        subtitle="Performance de agencia"
+        description="En la estrategia de marketing se trazaron los principales objetivos del grupo y clínicas, desarrollando un research y distintos workshops para entender el contexto y alinear las expectativas. Una vez desarrolladas las líneas de acción, la estrategia relacional fue abordada por el corporativo y, mediante cada clínica, el performance de la actividad."
+        img="/portfolio/andes/image-7.webp"
+        arrow="left"
+        arrowType="left-medium"
+        colorArrow="green"
+        contentAlingClass="items-end justify-center z-30 lg:mt-20"
+        positionContent="left"
+        wrapperContentClass="!text-left !mt-8 lg:mt-0 !text-secondary"
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      />
+
+      <div
+        id="perfomanceAgencia"
+        class="md:flex md:flex-col justify-center items-center max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8 lg:mt-20"
+      >
+        <div class="relative z-30">
+          <img
+            class="w-full max-w-2xl"
+            src="/portfolio/andes/image-8.webp"
+            alt="Andes Mockup Mobile"
+            srcset=""
+          />
+        </div>
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[15%] -right-[50vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full -top-[5%] -left-[60vmin] opacity-40"
+      >
+      </div>
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[60%] -left-[20vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[60vmin] w-[60vmin] bg-white rounded-full bottom-0 z-10 -right-[20vmin] opacity-40"
+      >
+      </div>
+    </section>
+  </main>
+</Layout>

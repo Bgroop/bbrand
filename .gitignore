@@ -1,0 +1,13 @@
+dist/
+node_modules/
+.astro/
+.netlify/
+
+.env
+.env.*
+
+.DS_Store
+.vscode/*
+.idea/
+
+*.log

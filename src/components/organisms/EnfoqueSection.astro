@@ -1,0 +1,55 @@
+---
+import Section from "@components/atoms/Section.astro";
+import EnfoqueImage from "@public/images/enfoque.svg";
+---
+
+<Section
+  color="primary"
+  background="bg-secondary"
+  id="enfoque"
+  hasHeaderBg="true"
+>
+  <div slot="footer">
+    <a
+      href="#contact"
+      class="animate-bounce p-2 flex items-center justify-center"
+    >
+      <svg
+        class="w-full text-[#CEF86F]"
+        width="24"
+        height="58"
+        viewBox="0 0 24 58"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.82 22L12 31.16L21.18 22L24 24.82L12 36.82L0 24.82L2.82 22Z"
+          fill="currentColor"></path>
+      </svg>
+    </a>
+  </div>
+
+  <div slot="content" class="flex flex-col gap-4 lg:px-24">
+    <section class="block px-8 lg:p-0 lg:grid lg:grid-cols-12 my-2">
+      <div class="col-span-12 md:col-span-6 lg:col-span-3">
+        <h2 class="text-white font-bold text-left text-6xl 2x:text-7xl">
+          Modelo Bbrand
+          <hr class="my-8 bg-[#CEF86F] border-0 w-24 h-2" />
+        </h2>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-start-7 lg:col-end-full">
+        <p class="font-normal text-left text-white text-2xl 2xl:text-3xl">
+          <strong class="text-primary"
+            >El Branding es el centro y la conexión entre la identidad y su
+            entorno.</strong
+          > Transforma el vínculo, relevancia y valor de la marca.
+        </p>
+      </div>
+    </section>
+
+    <div class="mx-auto w-full">
+      <EnfoqueImage class="w-full" />
+    </div>
+  </div>
+</Section>

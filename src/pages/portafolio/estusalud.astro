@@ -1,0 +1,225 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/atoms/Header.astro";
+import SectionsPortfolio from "@components/atoms/SectionsPortfolio.astro";
+import Button from "@components/atoms/Button.astro";
+---
+
+<Layout title="Portafolio - Estusalud" scrollToEnable>
+  <Header company="Bbrand" />
+
+  <main id="fullpage" class="bg-sextenary h-auto pb-12">
+    <section
+      data-header-color="primary"
+      data-bg-color="bg-sextenary"
+      class="relative flex landing-section flex-col-reverse justify-center pt-24 lg:flex-col h-auto lg:h-screen w-full"
+    >
+      <div
+        class="hidden lg:block bottom-0 right-0 z-0 mx-auto md:px-0 lg:pr-0 lg:mb-0 lg:mx-0 max-w-full lg:absolute"
+      >
+        <img
+          class="object-cover w-auto"
+          src="/portfolio/estusalud/hero-img.webp"
+          alt="Estusalud"
+          srcset=""
+        />
+      </div>
+      <div
+        class="relative flex flex-col items-start w-full px-8 mx-auto max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl"
+      >
+        <div class="lg:max-w-lg 2xl:max-w-2xl 2xl:my-24">
+          <h2
+            class="text-secondary font-black text-left text-5xl md:text-[50px] md:leading-[60px] 2xl:text-[70px] 2xl:leading-[80px]"
+          >
+            Estusalud
+          </h2>
+          <hr class="my-8 bg-primary border-0 w-24 h-2" />
+
+          <p class="2xl:text-2xl text-secondary">
+            Estusalud busca ser un portal que integre todo el ecosistema de
+            salud, de forma ágil, relevante y accesible para gestionar, resolver
+            y mejorar la calidad de vida de las personas. En este emprendimiento
+            nos involucramos 100%, desde sus definiciones hasta su gestión.
+          </p>
+
+          <ul class="my-6 2xl:text-2xl text-secondary">
+            <li class="underline hover:text-primary">
+              <a href="#identidadEstrategica">Identidad estratégica</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#identidadGrafica">Identidad gráfica</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#disenoWeb">Diseño web y plataformas</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#performance">Performance de agencia</a>
+            </li>
+          </ul>
+        </div>
+        <Button url="#portafolio" text="Volver" />
+      </div>
+      <div
+        class="hidden lg:flex justify-center absolute bottom-0 left-1/2 pb-8 z-30"
+      >
+        <a
+          href="#section-portfolio"
+          class="animate-bounce bg-white p-2 w-10 h-10 shadow-lg rounded-full flex items-center justify-center"
+        >
+          <svg
+            class="w-6 h-6 text-primary"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="w-full relative" id="section-portfolio">
+      <SectionsPortfolio
+        id="identidadEstrategica"
+        name="Mujer Sonriendo"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Identidad estratégica"
+        description=" Abordamos las definiciones estratégicas e identidad de marca, basándonos en el propósito de marca: dando sentido e inspiración a la estrategia del negocio, junto a la propuesta de Valor, diferenciación, territorio y personalidad de Marca"
+        img="/portfolio/estusalud/Image-1.svg"
+        arrow="both"
+        colorArrow="green"
+        contentAlingClass="items-start justify-start pt-8"
+        positionContent="right"
+        wrapperContentClass="!text-secondary "
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      />
+
+      <div
+        id="identidadGrafica"
+        class="relative block md:flex gap-8 justify-center items-center max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8"
+      >
+        <div>
+          <img
+            loading="lazy"
+            class="w-full max-w-lg"
+            src="/portfolio/estusalud/Image-2.webp"
+            alt="Imagen Mockup EstuSalud"
+            srcset=""
+          />
+        </div>
+        <div
+          class="flex flex-col text-sm text-left font-normal md:w-1/2 lg:w-1/4 2xl:max-w-full"
+        >
+          <h3 class="text-primary">ESTRATEGIA DE MARCA</h3>
+          <p class="text-primary text-[25px] leading-10">Identidad gráfica</p>
+          <p class="mb-8 text-secondary">
+            La creación de la marca estusalud se destaca por un isotipo que
+            combina los elementos propios de la industria, así como la
+            inmediatez de un medio de comunicación. Ambos se complementan y dan
+            vida a esta plataforma dedicada a la salud.
+          </p>
+        </div>
+      </div>
+
+      <SectionsPortfolio
+        id="disenoWeb"
+        name="Lapto con Sitio Estusalud"
+        title="DISEÑO ECOSISTEMA"
+        subtitle="Diseño web y plataformas"
+        description="Creamos un sitio dinámico y eficiente para lograr rápidamente un buen posicionamiento en los motores de búsqueda. La arquitectura de contenido incluye distintas secciones y formatos que permiten entregar la información de manera más clara y directa."
+        img="/portfolio/estusalud/Image-3.webp"
+        arrow="right"
+        contentAlingClass="items-end justify-start"
+        positionContent="right"
+        colorArrow="green"
+        wrapperContentClass="!text-secondary "
+        textColorClass={{ title: "text-primary ", subtitle: "text-primary" }}
+      />
+
+      <div
+        class="lg:flex gap-8 justify-center items-start max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8"
+      >
+        <img
+          loading="lazy"
+          class="w-full"
+          src="/portfolio/estusalud/Image-4.webp"
+          alt="Mockup Estusalud"
+          srcset=""
+        />
+      </div>
+
+      <SectionsPortfolio
+        id="performance"
+        name="Sección de publicidad "
+        title="ESTRATEGIA DE MARKETING"
+        subtitle="Performance de agencia"
+        description="Contamos con un equipo multidisciplinario que abarca desde la creación de contenido de valor para el sitio web, así como el diseño de piezas gráficas para las redes sociales y el despliegue de anuncios y patrocinios."
+        img="/portfolio/estusalud/image-5.webp"
+        arrow="left"
+        arrowType="left-medium"
+        contentAlingClass="items-start justify-center z-30"
+        positionContent="left"
+        colorArrow="green"
+        wrapperContentClass="!text-left !mt-8 lg:mt-0 !text-secondary "
+        textColorClass={{ title: "text-primary ", subtitle: "text-primary" }}
+      >
+        <div class="" slot="custom-content">
+          <img
+            loading="lazy"
+            class="md:absolute max-w-xs 2xl:max-w-xl lg:right-[15%] md:right-0 md:top-[60%] lg:top-[35%] md:mt-6"
+            src="/portfolio/estusalud/Image-6.webp"
+            alt="Imagen podcast estusalud"
+            srcset=""
+          />
+        </div>
+      </SectionsPortfolio>
+
+      <div
+        class="md:flex md:flex-col justify-center items-start max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8 md:pt-14 lg:pt-20"
+      >
+        <div
+          class="md:flex flex-col text-secondary text-sm text-left font-normal md:w-1/2 2xl:max-w-full"
+        >
+          <h3 class="text-primary">ESTRATEGIA DE MARKETING</h3>
+          <p class="text-primary text-[25px] leading-10">Caso de éxito</p>
+          <p class="mb-8 text-secondary">
+            A un año de su puesta en marcha, hemos logrado generar más de 50 mil
+            visitas mensuales permanentes, con una comunidad con más de 15.000
+            seguidores y con una autoridad  SEO sobre el 60%.
+          </p>
+        </div>
+        <div class="relative z-30 mx-auto">
+          <img
+            loading="lazy"
+            class="w-full max-w-7xl"
+            src="/portfolio/estusalud/Image-7.svg"
+            alt="Estusalud cifras"
+            srcset=""
+          />
+        </div>
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[15%] -right-[50vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full -top-[5%] -left-[60vmin] opacity-40"
+      >
+      </div>
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[60%] -left-[20vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[60vmin] w-[60vmin] bg-white rounded-full bottom-0 z-10 -right-[20vmin] opacity-40"
+      >
+      </div>
+    </section>
+  </main>
+</Layout>

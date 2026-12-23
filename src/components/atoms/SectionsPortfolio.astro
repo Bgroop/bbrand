@@ -1,0 +1,152 @@
+---
+interface colorsText {
+  title: string;
+  subtitle: string;
+}
+export interface Props {
+  name?: string;
+  description?: string;
+  img?: string;
+  title?: string;
+  subtitle?: string;
+  arrowType?: string;
+  arrow?: "left" | "right" | "both" | "top";
+  contentAlingClass?: string;
+  positionContent?: "left" | "right";
+  wrapperContentClass?: string;
+  textColorClass?: colorsText;
+  classImage?: string
+  colorArrow?:string
+  id?: string
+}
+
+const {
+  name,
+  description,
+  img,
+  title,
+  subtitle,
+  arrow,
+  contentAlingClass,
+  positionContent,
+  wrapperContentClass,
+  arrowType,
+  textColorClass,
+  classImage,
+  colorArrow,
+  id
+} = Astro.props;
+---
+
+<div
+  id={id}
+  class={`${contentAlingClass} relative block md:flex gap-8 max-w-full lg:max-w-7xl 2xl:max-w-screen-2xl mx-auto px-8 pb-8`}
+>
+  {
+    positionContent === "left" && (
+      <div class="z-30">
+        <img
+         loading="lazy"
+          class={`${classImage} w-full max-w-lg 2xl:max-w-3xl`}
+          src={img}
+          alt={name}
+          srcset=""
+        />
+      </div>
+    )
+  }
+  <div
+    class={`${wrapperContentClass} flex flex-col text-paragraph text-sm text-left md:text-right font-normal md:w-1/2 lg:w-1/4 2xl:max-w-full relative`}
+  >
+
+  {
+    description !== '' && (
+    <h3 class={`${textColorClass?.title} uppercase`}>{title}</h3>
+    <p class={`${textColorClass?.subtitle} text-[25px] leading-snug`}>
+      {subtitle}
+    </p>
+    <p class="mb-8 md:mb-0">
+      {description}
+    </p>
+    )
+  }
+
+<slot name="descriptions" />
+
+
+    
+  </div>
+
+  {
+    positionContent === "right" && (
+      <div class="z-30">
+        <img
+        loading="lazy"
+        class={`${classImage} w-full max-w-2xl 2xl:max-w-3xl`}
+          src={img}
+          alt={name}
+          srcset=""
+        />
+      </div>
+    )
+  }
+
+  {
+    arrow === "left" && (
+      <img
+        class="w-auto hidden lg:block z-10 absolute top-1/4 left-0"
+        src={ colorArrow ? `/elements/arrow-curve-${arrowType}-${colorArrow}.svg`: `/elements/arrow-curve-${arrowType}.svg` }
+        alt="Arrow left"
+        srcset=""
+      />
+    )
+  }
+
+  {
+    arrow === "both" && (
+      <>
+        <img
+          class="w-auto hidden lg:block z-10 absolute top-1/2"
+          src={colorArrow ? `/elements/arrow-curve-left-${colorArrow}.svg` : `/elements/arrow-curve-left.svg`}
+          alt="Arrow left"
+          srcset=""
+        />
+        <img
+          class="absolute right-0 top-0 z-30 w-auto hidden lg:block"
+          src={ colorArrow ?  `/elements/arrow-short-${colorArrow}.svg`: `/elements/arrow-short.svg` }
+          alt="Arrow down"
+          srcset=""
+        />
+      </>
+    )
+  }
+
+{
+    arrow === "top" && (
+      <>
+        <img
+          class="absolute right-0 top-0 z-30 w-auto hidden lg:block"
+          src={ colorArrow ? `/elements/arrow-short-${colorArrow}.svg`: `/elements/arrow-short.svg`}
+          alt="Arrow down"
+          srcset=""
+        />
+      </>
+    )
+  }
+
+
+  {
+    arrow === "right" && (
+      <>
+        <img
+          class="w-auto hidden lg:block z-10 absolute top-1/2 right-0"
+          src={ colorArrow ? `/elements/arrow-curve-right-${colorArrow}.svg`: `/elements/arrow-curve-right.svg`}
+          alt="Arrow right"
+          srcset=""
+        />
+      </>
+    )
+  }
+
+  <slot name="custom-content" />
+</div>

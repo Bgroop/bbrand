@@ -1,0 +1,33 @@
+---
+const { color, background, id, hasHeaderBg } = Astro.props;
+---
+
+<section
+  class={`${background} landing-section text-center overflow-hidden relative snap-start snap-always py-24`}
+  data-header-color={color}
+  data-bg-color={background}
+  data-header-bg={hasHeaderBg && background}
+  id={id}
+  data-id={id}
+>
+  <slot />
+  <div class="z-30 relative h-full flex flex-col">
+    <div class="flex flex-col flex-grow justify-center max-w-full px-8">
+      <slot name="content" />
+    </div>
+  </div>
+
+  <footer class="absolute flex justify-center inset-x-0 bottom-0 pb-9 z-30">
+    <slot name="footer" />
+  </footer>
+
+  <div class="absolute top-0 bottom-0 h-full w-full z-10">
+    <slot name="background" />
+  </div>
+
+  <div class="absolute h-full w-full z-10">
+    <div class="relative h-full">
+      <slot name="elements" />
+    </div>
+  </div>
+</section>

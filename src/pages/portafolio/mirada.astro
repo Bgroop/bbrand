@@ -1,0 +1,161 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/atoms/Header.astro";
+import SectionsPortfolio from "@components/atoms/SectionsPortfolio.astro";
+import Button from "@components/atoms/Button.astro";
+---
+
+<Layout title="Portafolio - Clínica Mirada Austral" scrollToEnable>
+  <Header company="Bbrand-Black" />
+
+  <main id="fullpage" class="bg-sextenary h-auto pb-12">
+    <section
+      data-header-color="primary"
+      data-bg-color="bg-sextenary"
+      class="relative flex landing-section flex-col-reverse justify-center pt-24 lg:flex-col h-auto lg:h-screen w-full"
+    >
+      <div
+        class="hidden lg:block bottom-0 right-0 z-0 mx-auto md:px-0 lg:pr-0 lg:mb-0 lg:mx-0 max-w-full lg:absolute"
+      >
+        <img
+          class="object-contain w-auto max-w-7xl"
+          src="/portfolio/mirada/hero-img.webp"
+          alt="Clínica Mirada Austral"
+          srcset=""
+        />
+      </div>
+      <div
+        class="relative flex flex-col items-start w-full px-8 mx-auto max-w-full lg:max-w-6xl 2xl:max-w-screen-2xl lg:pl-12 xl:pl-16 2xl:pl-24"
+      >
+        <div class="lg:max-w-md 2xl:max-w-2xl 2xl:my-24 relative z-10">
+          <h2
+            class="text-secondary font-black text-left text-5xl md:text-[50px] md:leading-[60px] 2xl:text-[70px] 2xl:leading-[80px]"
+          >
+            Clínica Mirada Austral
+          </h2>
+          <hr class="my-8 bg-primary border-0 w-24 h-2" />
+
+          <p class="2xl:text-2xl text-secondary">
+            El Dr. Patricio Anuch, inspirado en una historia de compromiso
+            médico, decide crear un lugar donde la excelencia técnica esté
+            centrada en las personas, en conexión con la comunidad. Allí decide
+            crear un centro clínico y encomendarnos el desafío de desarrollar su
+            estrategia de marca.
+          </p>
+
+          <ul class="my-6 2xl:text-2xl text-secondary">
+            <li class="underline hover:text-primary">
+              <a href="#idestrategy">Identidad estratégica</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#idegraphic">Identidad Gráfica</a>
+            </li>
+            <li class="underline hover:text-primary">
+              <a href="#disenoWeb">Diseño web y plataformas</a>
+            </li>
+          </ul>
+        </div>
+
+        <Button url="/#portafolio" text="Volver" />
+      </div>
+
+      <div
+        class="hidden lg:flex justify-center absolute bottom-0 left-1/2 pb-8 z-30"
+      >
+        <a
+          href="#section-portfolio"
+          class="animate-bounce bg-white p-2 w-10 h-10 shadow-lg rounded-full flex items-center justify-center"
+        >
+          <svg
+            class="w-6 h-6 text-primary"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="w-full relative" id="section-portfolio">
+      <SectionsPortfolio
+        id="idestrategy"
+        name="Branding Clínica Mirada Austral"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Identidad estratégica"
+        description="Co Creamos junto al equipo de la clínica, en un workshop estratégico, el propósito de la marca, su propuesta de valor, la personalidad y naming de la marca."
+        img="/portfolio/mirada/image-1.webp"
+        arrow="right"
+        colorArrow="gray"
+        contentAlingClass="items-end justify-center mt-8 "
+        positionContent="left"
+        wrapperContentClass="!text-secondary"
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      />
+
+      <SectionsPortfolio
+        id="idegraphic"
+        name="Imagen exterior clínica"
+        img="/portfolio/mirada/image-2.png"
+        contentAlingClass="items-end justify-center mt-8 "
+        positionContent="right"
+        wrapperContentClass="!text-white !text-right"
+        classImage=""
+      >
+        <div slot="descriptions">
+          <h3 class="text-primary text-2xl">Identidad gráfica</h3>
+          <p class="mb-8 text-sm text-secondary mt-4">
+            El desafío de marca en términos de identidad visual, fue lograr
+            integrar el concepto de clínica oftalmológica, pero además abierta a
+            otras especialidades. trabajamos en vincular estos conceptos con una
+            propuesta gráfica y logotipo que combinara elementos como la
+            excelencia y cercanía.
+          </p>
+        </div>
+      </SectionsPortfolio>
+
+      <SectionsPortfolio
+        id="disenoWeb"
+        name="Branding Clínica Mirada Austral"
+        title="ESTRATEGIA DE MARCA"
+        subtitle="Diseño web y plataformas"
+        description=" Con el cambio de marca, desarrollamos el sitio web y las distintas plataformas digitales y sociales."
+        img="/portfolio/mirada/image-3.webp"
+        arrow="right"
+        colorArrow="gray"
+        contentAlingClass="items-center justify-center mt-8"
+        positionContent="left"
+        wrapperContentClass="!text-secondary !text-left"
+        textColorClass={{ title: "text-primary", subtitle: "text-primary" }}
+      />
+
+      <div class="relative mx-auto">
+        <img
+          loading="lazy"
+          class="w-full max-w-5xl mx-auto my-8 lg:my-16"
+          src="/portfolio/mirada/image-4.webp"
+          alt="Estusalud cifras"
+          srcset=""
+        />
+      </div>
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[15%] -right-[50vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[80vmin] w-[80vmin] bg-white rounded-full top-[60%] -left-[20vmin] opacity-40"
+      >
+      </div>
+
+      <div
+        class="hidden lg:block absolute h-[60vmin] w-[60vmin] bg-white rounded-full bottom-0 z-10 -right-[20vmin] opacity-40"
+      >
+      </div>
+    </section>
+  </main>
+</Layout>

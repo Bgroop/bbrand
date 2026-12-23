@@ -1,0 +1,104 @@
+---
+import Section from "@components/atoms/Section.astro";
+import CardServices from "@components/molecules/CardServices.astro";
+import BrandResearch from "@public/images/icons/research-icon.svg";
+import BrandStrategy from "@public/images/icons/strategy-icon.svg";
+import BrandExpression from "@public/images/icons/expression-icon.svg";
+import CommunicationGuidelines from "@public/images/icons/guideline-icon.svg";
+
+const services = [
+  {
+    title: "Brand Research",
+    description:
+      "Exploración y entendimiento de las variables del entorno, obteniendo insights para detectar oportunidades relevantes.",
+    image: BrandResearch,
+  },
+  {
+    title: "Brand Strategy",
+    description:
+      "Definición de la aspiración e identidad de la organización, aquello que la hace única y atractiva para sus audiencias.",
+    image: BrandStrategy,
+  },
+  {
+    title: "Brand Expression",
+    description:
+      "Identidad visual que le dará rostro y vida a las definiciones, lo que hace tangible la estrategia y aspiración.",
+    image: BrandExpression,
+  },
+  {
+    title: "Communication Guidelines",
+    description:
+      "Identidad verbal y relato comunicacional que guiará la voz y mensajes de cara a sus audiencias relevantes.",
+    image: CommunicationGuidelines,
+  },
+];
+---
+
+<Section
+  color="white"
+  background="bg-primary"
+  id="services-section"
+  hasHeaderBg="true"
+>
+  <div slot="footer">
+    <a
+      href="#client-section"
+      class="animate-bounce p-2 flex items-center justify-center"
+    >
+      <svg
+        class="w-full text-violet-500"
+        width="24"
+        height="58"
+        viewBox="0 0 24 58"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.82 22L12 31.16L21.18 22L24 24.82L12 36.82L0 24.82L2.82 22Z"
+          fill="white"></path>
+      </svg>
+    </a>
+  </div>
+  <div slot="content" class="flex flex-col gap-4 text-black lg:px-24">
+    <section
+      class="grid grid-cols-12 mb-6 animation fadeInUp"
+      data-animation="scroll-animation-y"
+    >
+      <div class="col-span-12 lg:col-span-4">
+        <h2
+          class="text-white font-bold text-left text-4xl md:text-6xl 2xl:text-7xl"
+        >
+          Servicios Bbrand Consulting
+          <hr class="my-8 bg-[#CEF86F] border-0 w-24 h-2" />
+        </h2>
+        <p
+          class="font-normal text-left text-white text-[18px] 2xl:text-[24px] leading-relaxed"
+        >
+          Impulsamos marcas con carácter y propósito, que generen un impacto
+          positivo en su entorno. Desarrollamos proyectos que conectan,
+          programas que educan y estrategias que posicionan.
+        </p>
+
+        <p
+          class="text-left text-white text-[18px] 2xl:text-[24px] font-bold my-6"
+        >
+          Nos encanta hacer vibrar a las marcas
+        </p>
+      </div>
+
+      <div
+        class="col-span-12 lg:col-start-6 lg:col-end-full grid md:grid-cols-2 gap-8 text-left"
+      >
+        {
+          services.map((service: any) => (
+            <CardServices
+              title={service.title}
+              description={service.description}
+              image={service.image.src}
+            />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Section>

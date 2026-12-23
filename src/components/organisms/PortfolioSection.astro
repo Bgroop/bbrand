@@ -1,0 +1,266 @@
+---
+import Section from "@components/atoms/Section.astro";
+import { portfolioSeed } from "@constants/portfolio";
+---
+
+<Section
+    color="primary"
+    background="bg-sextenary"
+    id="portafolio"
+    hasHeaderBg="true"
+>
+    <div slot="footer">
+        <a
+            href="#enfoque"
+            class="animate-bounce p-2 flex items-center justify-center"
+        >
+            <svg
+                class="w-full text-primary"
+                width="24"
+                height="58"
+                viewBox="0 0 24 58"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M2.82 22L12 31.16L21.18 22L24 24.82L12 36.82L0 24.82L2.82 22Z"
+                    fill="currentColor"></path>
+            </svg>
+        </a>
+    </div>
+
+    <div slot="content" class="flex flex-col gap-4 lg:px-24">
+        <section class="block px-8 lg:p-0 lg:grid lg:grid-cols-12 my-4">
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <h2
+                    class="text-secondary font-bold text-left text-5xl md:text-6xl 2x:text-7xl"
+                >
+                    Portafolio
+                    <hr class="my-8 bg-primary border-0 w-24 h-2" />
+                </h2>
+            </div>
+
+            <div
+                class="col-span-12 md:col-span-6 lg:col-start-7 lg:col-end-full"
+            >
+                <p
+                    class="font-normal text-left text-secondary text-2xl 2xl:text-3xl"
+                >
+                    Algunos proyectos que nos desafiaron y nos hicieron vibrar
+                </p>
+            </div>
+        </section>
+
+        <div class="w-full max-w-6xl mx-auto">
+            <div class="carousel-container relative">
+                <button
+                    id="btn-prev"
+                    class="nav-button absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-20 text-white touch-manipulation"
+                    title="Previous slide"
+                >
+                    <svg
+                        class="w-5 h-5 sm:w-6 sm:h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+
+                <button
+                    id="btn-next"
+                    class="nav-button absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-20 text-white touch-manipulation"
+                    title="Next slide"
+                >
+                    <svg
+                        class="w-5 h-5 sm:w-6 sm:h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <div
+                    class="carousel-track relative h-[500px] md:h-[450px] 2xl:h-[600px] overflow-hidden"
+                >
+                    {
+                        portfolioSeed.map((data) => (
+                            <div class="carousel-item  absolute top-0 left-0 w-full h-full ">
+                                <span class="text-base hidden md:flex absolute left-9">
+                                    {data.name}
+                                </span>
+
+                                <div class="w-full h-full p-4 sm:p-8">
+                                    <div class="w-full h-full overflow-hidden relative group">
+                                        <img
+                                            src={data.img.src}
+                                            alt={data.name}
+                                            class="absolute hidden md:block inset-0 w-full h-full object-cover sm:object-center transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <img
+                                            src={data.imgMobile.src}
+                                            alt={data.name}
+                                            class="absolute block md:hidden inset-0 w-full h-full object-cover sm:object-center transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div class="absolute right-0 bottom-4 p-4">
+                                            <a
+                                                href={data.url}
+                                                class="bg-primary rounded-full py-4 px-6 text-white font-bold text-xs uppercase"
+                                            >
+                                                Ver proyecto
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</Section>
+
+<style>
+    .carousel-container {
+        perspective: 1000px;
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .carousel-track {
+        transform-style: preserve-3d;
+        transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .carousel-item {
+        backface-visibility: hidden;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .carousel-item.active {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+    }
+
+    @media (max-width: 640px) {
+        .carousel-item.prev {
+            opacity: 0;
+            transform: scale(0.8) translateX(-50%) translateZ(-100px);
+        }
+
+        .carousel-item.next {
+            opacity: 0;
+            transform: scale(0.8) translateX(50%) translateZ(-100px);
+        }
+    }
+
+    @media (min-width: 641px) {
+        .carousel-item.prev {
+            opacity: 0.7;
+            transform: scale(0.9) translateX(-100%) translateZ(-100px);
+        }
+
+        .carousel-item.next {
+            opacity: 0.7;
+            transform: scale(0.9) translateX(100%) translateZ(-100px);
+        }
+    }
+
+    .carousel-item.hidden {
+        opacity: 0;
+        transform: scale(0.8) translateZ(-200px);
+    }
+
+    .nav-button {
+        transition: all 0.3s;
+        background: rgba(255, 255, 255, 1);
+        color: #b262eb;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    @media (hover: hover) {
+        .nav-button:hover {
+            background: #b262eb;
+            color: white;
+        }
+    }
+
+    .nav-button:active {
+        transform: scale(0.95);
+    }
+</style>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".carousel-item");
+
+    const indicators = document.querySelectorAll(
+        ".bottom-2 button, .bottom-4 button",
+    );
+
+    function updateSlides() {
+        slides.forEach((slide, index) => {
+            slide.className =
+                "carousel-item absolute top-0 left-0 w-full h-full";
+            if (index === currentSlide) {
+                slide.classList.add("active");
+            } else if (index === (currentSlide + 1) % slides.length) {
+                slide.classList.add("next");
+            } else if (
+                index ===
+                (currentSlide - 1 + slides.length) % slides.length
+            ) {
+                slide.classList.add("prev");
+            } else {
+                slide.classList.add("hidden");
+            }
+        });
+
+        indicators.forEach((indicator, index) => {
+            indicator.className = `w-8 sm:w-12 h-1 sm:h-1.5 rounded-full transition-colors ${
+                index === currentSlide ? "bg-white/40" : "bg-white/20"
+            } hover:bg-white/60`;
+        });
+    }
+
+
+    const nextSlide = () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        updateSlides();
+    };
+
+    const prevSlide = () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        updateSlides();
+    };
+
+    const btnNext = document.getElementById("btn-next");
+    if (btnNext) {
+        btnNext.addEventListener("click", nextSlide);
+    }
+    const btnPrev = document.querySelector("#btn-prev");
+    if (btnPrev) {
+        btnPrev.addEventListener("click", prevSlide);
+    }
+
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => {
+            currentSlide = index;
+            updateSlides();
+        });
+    });
+
+    updateSlides();
+</script>

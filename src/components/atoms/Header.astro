@@ -1,0 +1,241 @@
+---
+import BBrandLogo from "@public/images/logos/bbrand-logosvg.svg";
+import BBrandLogoBlack from "@public/images/logos/bbrand-logo.svg";
+
+const { company } = Astro.props;
+---
+
+<header
+  id="bg-header"
+  class="px-8 md:px-10 py-8 flex items-center fixed top-0 w-full justify-between z-40 text-white h-12 !bg-transparent"
+>
+  <div id="landing-header" class="flex flex-grow basis-0 items-center gap-3">
+    <a href="/" aria-label="Inicio">
+      {
+        company === "Bbrand" ? (
+          <BBrandLogo id="main-logo" class="h-6" />
+          <BBrandLogoBlack id="main-logo-black" class="h-6 hidden" />
+        ) : (
+          <BBrandLogoBlack  class="h-6 " />
+        )
+      }
+    </a>
+
+    {
+      
+        <nav class="flex flex-grow justify-end basis-0">
+          <button id="menu" class="menu" aria-label="Toggle Menu">
+            <svg
+              class="w-6 h-6 fill-current"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <path
+                class="navmenu-toggle"
+                fill-rule="evenodd"
+                d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"
+              />
+
+              <path
+                class="navmenu-toggle hidden"
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M18.278 16.864a1 1 0 0 1-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 0 1-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 0 1 1.414-1.414l4.829 4.828 4.828-4.828a1 1 0 1 1 1.414 1.414l-4.828 4.829 4.828 4.828z"
+              />
+            </svg>
+          </button>
+        </nav>
+      
+    }
+  </div>
+</header>
+
+<div
+  id="menu_overlay"
+  class="menu_overlay fixed h-screen w-screen hidden items-center justify-start overflow-hidden bg-secondary z-[999] translate-x-[110%] transition-transform duration-[0.5s] ease-[ease]"
+>
+  <header
+    class="px-8 md:px-10 py-8 flex items-center fixed top-0 w-full justify-between z-40 text-white bg-transparent h-12"
+  >
+    <div class="flex flex-grow basis-0 items-center gap-3 text-white">
+      <a href="/">
+        <BBrandLogo />
+      </a>
+      <nav class="flex flex-grow justify-end basis-0">
+        <button
+          id="menu_close"
+          class="menu_close"
+          aria-label="Toggle Menu"
+          class="hover:scale-150 hover:transition-all text-white hover:text-primary"
+        >
+          <svg
+            class="w-6 h-6 fill-current"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            ><path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 12L7 7m5 5l5 5m-5-5l5-5m-5 5l-5 5"></path></svg
+          >
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <ul
+    class="text-4xl max-w-7xl 2xl:max-w-screen-2xl mx-auto text-white text-center font-extrabold [&>li>a]:transition-colors [&>li>a]:duration-500 [&>li>a]:text-current [&>li>a]:font-medium [&>li>a]:inline-block [&>li>a]:px-4 [&>li>a]:py-2"
+  >
+    <li class="nav-item"><a href="#hero-section">Inicio</a></li>
+    <li class="nav-item"><a href="#services-section">Qué hacemos</a></li>
+    <li class="nav-item"><a href="#portafolio">Portafolio</a></li>
+    <li class="nav-item"><a href="#enfoque">Enfoque</a></li>
+    <li class="nav-item"><a href="#contact">Hablemos</a></li>
+    <li class="nav-item"><a href="https://bgroop.com/"> Volver a Bgroop </a></li>
+
+    <style>
+      ul li {
+        position: relative;
+        margin-top: 16px;
+      }
+      ul li::before {
+        background: #b262eb;
+        content: "";
+        inset: 0;
+        position: absolute;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s ease-in-out;
+        z-index: -1;
+      }
+
+      ul li:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+      .active {
+        background: #b262eb;
+      }
+    </style>
+
+    <script>
+      const navItems = document.querySelectorAll(".nav-item > a");
+
+      let menuOverlay = document.querySelector(".menu_overlay") as HTMLElement;
+
+      document.querySelector(".menu")?.addEventListener("click", () => {
+        menuOverlay.classList.remove("hidden");
+        menuOverlay.classList.add("flex");
+        menuOverlay.classList.remove("translate-x-[110%]");
+        menuOverlay.classList.add("!translate-x-0");
+      });
+
+      document.querySelector(".menu_overlay")?.addEventListener("click", () => {
+        menuOverlay.classList.remove("!translate-x-0");
+        menuOverlay.classList.add("translate-x-[110%]");
+      });
+
+      navItems.forEach((navItem) => {
+        navItem.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          navItems.forEach((item) => item.classList.remove("active"));
+          const target = e.target as HTMLAnchorElement;
+          target.classList.add("active");
+          window.location.href = target.href;
+          menuOverlay.classList.remove("translate-x-0");
+          menuOverlay.classList.remove("flex");
+          menuOverlay.classList.add("hidden");
+        });
+      });
+    </script>
+
+    <script>
+      const headerEl = document.querySelector("#landing-header") as HTMLElement;
+      const bgHeaderEl = document.querySelector("#bg-header") as HTMLElement;
+      const dots = document.querySelectorAll(".dots > a");
+
+      let bgHeader = "bg-transparent";
+      let percentVisibilty: number = 0.7;
+
+      if (screen.width <= 560) {
+        percentVisibilty = 0.3;
+      }
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: percentVisibilty,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const { isIntersecting } = entry;
+          if (isIntersecting) {
+            if(entry.target.id === 'portafolio'){
+              document.getElementById('main-logo')?.classList.add('hidden');
+              document.getElementById('main-logo-black')?.classList.remove('hidden');
+            }
+
+            if(entry.target.id !== 'portafolio'){
+              document.getElementById('main-logo')?.classList.remove('hidden');
+              document.getElementById('main-logo-black')?.classList.add('hidden');
+            }
+            
+            bgHeaderEl.classList.remove(`${bgHeader}`);
+            const color = entry.target.getAttribute("data-header-color");
+            const bg = entry.target.getAttribute("data-bg-color");
+            const headerBg = entry.target.getAttribute("data-header-bg");          
+            headerEl.style.color = getColorCustomLogo(`${color}`, `${bg}`);
+            bgHeaderEl.classList.add(`${headerBg}`);
+            bgHeader = `${headerBg}`;
+
+            const sectionActive = entry.target.getAttribute("data-id");
+            setDotActive(sectionActive as string);
+          }
+        });
+      }, observerOptions);
+
+      const getColorCustomLogo = (color: string, bg?: string) => {
+        const svgElement = document.getElementsByClassName("fill-logo");
+        for (let i = 0; i < svgElement.length; i++) {
+          if (bg === "bg-sextenary") {
+            const path = svgElement[i] as HTMLElement;
+            path.style.fill = "#3C3C3B";
+          }
+
+          if (bg !== "bg-sextenary") {
+            const path = svgElement[i] as HTMLElement;
+            path.style.fill = "white";
+          }
+        }
+
+        if (color.includes("primary")) return "#B262EB";
+
+        return color;
+      };
+
+      const setDotActive = (section: string) => {
+        dots.forEach(function (dot) {
+          dot.classList.remove("active-dots");
+          if (dot.getAttribute("href")?.includes(section)) {
+            dot.classList.add("active-dots");
+          }
+        });
+      };
+
+      const sectionElements = document.querySelectorAll(".landing-section");
+      sectionElements.forEach((section) => observer.observe(section));
+    </script>
+
+    <style>
+      .active-dots {
+        opacity: 1;
+        height: 16px;
+        width: 16px;
+        transition: all ease-in;
+      }
+    </style>
+  </ul>
+</div>

@@ -1,0 +1,143 @@
+---
+import Section from "@components/atoms/Section.astro";
+import IsotipoBb from "@public/images/logos/isotipobb.svg";
+import Hands from "@public/elements/hands.svg";
+---
+
+<Section
+  color="primary"
+  background="bg-secondary"
+  id="contact"
+  hasHeaderBg="true"
+>
+  <div slot="content" class="flex flex-col gap-4 my-auto lg:px-24">
+    <section class="wrapper-contact grid md:grid-cols-2 gap-8 mt-20 md:mt-0">
+      <div class="text-content text-white text-left">
+        <div class="wrapper-header flex flex-col items-start gap-8">
+          <IsotipoBb />
+          <h1
+            class="text-[#636362] font-bold text-7xl 2xl:text-8xl tracking-[10px]"
+          >
+            Hablemos
+          </h1>
+        </div>
+        <p class="text-lg 2xl:text-xl font-normal my-10 md:max-w-lg">
+          Somos una consultora de estrategia de marca, que nos encanta colaborar
+          en proyectos de branding que hacen vibrar y vincular a las audiencias.
+          <br />
+          Nos encantaría saber de ti, escríbenos.
+        </p>
+
+        <p class="text-xs">Linkedin</p>
+
+        <strong class="text-[#CEF86F] text-xs">
+          {`Bbrand, Nos encanta hacer vibrar las marcas`}
+        </strong>
+        <p class="text-xs">
+          Oficina Santiago: San Crescente 452, Las Condes, Santiago.
+        </p>
+
+        <p class="text-xs">Todos los derechos reservados</p>
+      </div>
+      <section class="wrapper-form flex flex-col">
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          data-netlify-recaptcha="true"
+        >
+          <div class="mb-6 text-left">
+            <label
+              for="nombre"
+              class="block mb-2 text-sm font-medium text-white">Nombre</label
+            >
+            <input
+              type="text"
+              id="nombre"
+              name="name"
+              class="shadow-sm bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3"
+              placeholder="Escribe tu nombre"
+              required
+            />
+          </div>
+          <div class="mb-6 text-left">
+            <label for="email" class="block mb-2 text-sm font-medium text-white"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="shadow-sm bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-3"
+              placeholder="Escribe tu mail"
+              required
+            />
+          </div>
+          <div class="mb-6 text-left">
+            <label
+              for="message"
+              class="block mb-2 text-sm font-medium text-white">Mensaje</label
+            >
+            <textarea
+              id="message"
+              rows="4"
+              name="message"
+              class="block p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-300"
+              placeholder="Comentario"></textarea>
+          </div>
+
+          <div class="flex justify-start items-center">
+            <button
+              type="submit"
+              class="group relative w-auto min-w-[180px] overflow-hidden shadow bg-primary rounded-full py-3 px-4 text-white text-xs uppercase font-bold"
+            >
+              <span class="relative text-white">Enviar</span>
+            </button>
+          </div>
+          <div class="flex justify-start my-4" data-netlify-recaptcha="true">
+          </div>
+        </form>
+        <div
+          id="message-send"
+          class="border rounded-md text-primary p-4 mt-4 hidden"
+        >
+          <p>Hemos enviado tu correo, pronto estaremos en contacto contigo</p>
+        </div>
+      </section>
+    </section>
+  </div>
+  <img
+    slot="background"
+    alt="Hands"
+    class="absolute w-1/2 max-w-fit top-1/2 md:max-w-fit md:top-1 right-0"
+    data-animation="
+    scroll-animation"
+    src={Hands.src}
+  />
+</Section>
+
+<script>
+  const handleSubmit = (event: any) => {
+    event.preventDefault();
+
+    const myForm = event.target;
+    const formData: any = new FormData(myForm);
+
+    if (formData.get("g-recaptcha-response") === "") {
+      alert("Diligencie el reCAPTCHA");
+    } else {
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      })
+        .then(() => {
+          myForm.reset();
+          document.getElementById("message-send")?.classList.remove("hidden");
+        })
+        .catch((error) => alert(error));
+    }
+  };
+
+  document?.querySelector("form")?.addEventListener("submit", handleSubmit);
+</script>
